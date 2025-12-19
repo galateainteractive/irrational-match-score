@@ -1,4 +1,4 @@
-﻿import streamlit as st
+import streamlit as st
 import pandas as pd
 import numpy as np
 from scipy.io import wavfile
@@ -6,15 +6,22 @@ import io
 import matplotlib.pyplot as plt
 
 # --- CONFIGURAÇÃO DA PÁGINA ---
-st.set_page_config(page_title="Irrational_Match_Score_v2.1", layout="centered")
+st.set_page_config(page_title="Irrational_Match_Score_v2.2", layout="centered")
 
 # --- STATE MANAGEMENT ---
 if 'clave_seed' not in st.session_state:
     st.session_state.clave_seed = 42
 
-# --- CSS CYBERPUNK ---
+# --- CSS CYBERPUNK & DARK MODE FORÇADO ---
 st.markdown("""
 <style>
+    /* FORÇAR MODO ESCURO GLOBAL */
+    .stApp {
+        background-color: #0e1117;
+        color: #ccffcc;
+    }
+
+    /* Fontes e Cores Globais */
     body, .stMarkdown, .stButton, .stSelectbox, .stSlider, .stTable, .stCheckbox, .stNumberInput {
         font-family: 'Courier New', Courier, monospace !important;
     }
@@ -23,6 +30,8 @@ st.markdown("""
         text-shadow: 0 0 5px #39ff14;
         text-transform: uppercase;
     }
+    
+    /* Botões Gerais */
     div.stButton > button {
         background-color: #000;
         color: #39ff14;
@@ -36,6 +45,8 @@ st.markdown("""
         color: #000;
         box-shadow: 0 0 10px #39ff14;
     }
+    
+    /* Botão de Download específico */
     div.stDownloadButton > button {
         background-color: #111;
         color: #00ffff;
@@ -48,19 +59,23 @@ st.markdown("""
         color: #000;
         box-shadow: 0 0 10px #00ffff;
     }
+    
+    /* Textos e Labels */
     p, label, .stCaption, .stMetricLabel {
         color: #ccffcc !important;
     }
     div[data-testid="stMetricValue"] {
         color: #39ff14 !important;
     }
+    
+    /* Ajustes de Layout */
     .stPyplot { text-align: center; }
     audio { filter: invert(100%) sepia(100%) saturate(500%) hue-rotate(80deg); }
 </style>
 """, unsafe_allow_html=True)
 
-st.title("> Irrational_Match_Score v2.1")
-st.markdown("`ARCHITECT MODE: ADAPTIVE SEARCH ALGORITHM...`")
+# --- TÍTULO PRINCIPAL ---
+st.title("> Irrational_Match_Score v2.2")
 
 # --- SIDEBAR ---
 with st.sidebar:
@@ -172,7 +187,6 @@ def gerar_audio(bpm, segments, lista_fracoes_str, vol_t, vol_i, seed, usar_clave
     wavfile.write(virtual_file, taxa_amostragem, audio_mix)
     return virtual_file
 
-# --- FUNÇÃO DE PLOTAGEM VISUAL (CORRIGIDA) ---
 def plot_rhythm_visualizer(segments, lista_fracoes_str, seed, usar_clave):
     rng = np.random.default_rng(seed)
     plt.style.use('dark_background')
@@ -228,8 +242,6 @@ def plot_rhythm_visualizer(segments, lista_fracoes_str, seed, usar_clave):
     ax.set_yticks([0, 1])
     ax.set_yticklabels(['CYCLE', 'GRID'], fontsize=12, fontname='Courier New', color='white', fontweight='bold')
     ax.set_xticks([]) 
-    
-    # CORREÇÃO AQUI: Comandos separados por linha para não imprimir "None"
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
     ax.spines['bottom'].set_visible(False)
@@ -249,7 +261,7 @@ try:
     # --- ALGORITMO DE BUSCA ADAPTATIVO ---
     sugestoes = []
     
-    # Função de Busca Interna (com tolerância configurável)
+    # Função de Busca Interna
     def run_search(tolerance_min, tolerance_max):
         matches = []
         def check(segments):
@@ -278,7 +290,7 @@ try:
                     "Erro_Abs": abs(drift_ms), "Segments": segments
                 })
 
-        # Níveis de busca (Mesmos da v2.0)
+        # Níveis de busca
         for n in range(1, 13): check([(n, 4)])
         for n in range(3, 16): 
             if n % 2 != 0: check([(n, 8)])
