@@ -6,19 +6,25 @@ import io
 import matplotlib.pyplot as plt
 
 # --- CONFIGURAÇÃO DA PÁGINA ---
-st.set_page_config(page_title="Irrational_Match_Score_v2.2", layout="centered")
+st.set_page_config(page_title="Irrational_Match_Score_v2.3", layout="centered")
 
 # --- STATE MANAGEMENT ---
 if 'clave_seed' not in st.session_state:
     st.session_state.clave_seed = 42
 
-# --- CSS CYBERPUNK & DARK MODE FORÇADO ---
+# --- CSS CYBERPUNK & DARK MODE TOTAL ---
 st.markdown("""
 <style>
-    /* FORÇAR MODO ESCURO GLOBAL */
+    /* 1. FORÇAR FUNDO PRINCIPAL */
     .stApp {
         background-color: #0e1117;
         color: #ccffcc;
+    }
+
+    /* 2. FORÇAR BARRA LATERAL (SIDEBAR) */
+    [data-testid="stSidebar"] {
+        background-color: #000000; /* Preto absoluto na lateral */
+        border-right: 1px solid #39ff14; /* Borda neon separando */
     }
 
     /* Fontes e Cores Globais */
@@ -33,7 +39,7 @@ st.markdown("""
     
     /* Botões Gerais */
     div.stButton > button {
-        background-color: #000;
+        background-color: #0e1117;
         color: #39ff14;
         border: 1px solid #39ff14;
         width: 100%;
@@ -75,7 +81,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- TÍTULO PRINCIPAL ---
-st.title("> Irrational_Match_Score v2.2")
+st.title("> Irrational_Match_Score v2.3")
 
 # --- SIDEBAR ---
 with st.sidebar:
